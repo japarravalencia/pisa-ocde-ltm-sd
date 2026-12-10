@@ -1,0 +1,75 @@
+country,group,macro_archetype,rmse_l1,rmse_l2_R1,oos25_l1,oos25_l2_R1,oos25_null,L1_Bsat_22_25,L1_Beros_22_25,L1_Bcoh_22_25,L1_Mode,L2_R1_share_22_25,L2_Erosion_Total_22_25,L2_Mode,L2_R1_BAU_2035,L2_R1_P3_2035,P3_Dampens_R1
+Albania,Unclassified,Other,20.71,20.71,84.99,99.84,33.15,0.0,0.281,0.719,M3: Cohort,0.0,0.281,M3: Cohort / Catch-Up,0.425,0.0,True
+Argentina,D_recent_fall_only,Declining,8.41,8.47,1.52,2.68,10.22,0.0,0.281,0.719,M3: Cohort,0.419,0.582,M2: Erosion / R1,0.432,0.0,True
+Australia,A_long_decline,Declining,6.41,6.76,3.86,5.48,3.72,0.413,0.165,0.422,M3: Cohort,0.289,0.407,M2: Erosion / R1,0.313,0.31,False
+Austria,D_recent_fall_only,Declining,5.09,5.36,2.45,3.91,5.25,0.392,0.17,0.437,M3: Cohort,0.294,0.415,M2: Erosion / R1,0.319,0.314,False
+Belgium,B_decline_since_2018,Declining,1.96,1.72,5.14,3.29,12.65,0.4,0.177,0.424,M3: Cohort,0.301,0.422,M2: Erosion / R1,0.328,0.322,False
+Brazil,S_stable,Stable / Rebound / Rising,10.09,10.22,14.78,15.77,5.4,0.0,0.281,0.719,M3: Cohort,0.39,0.561,M2: Erosion / R1,0.403,0.33,False
+Brunei Darussalam,G_rising,Stable / Rebound / Rising,0.0,0.0,,,,0.063,0.371,0.566,M3: Cohort,0.0,0.371,M3: Cohort / Catch-Up,0.529,0.0,True
+Bulgaria,A_long_decline,Declining,3.26,3.58,0.28,2.85,8.95,0.0,0.281,0.719,M3: Cohort,0.386,0.558,M2: Erosion / R1,0.399,0.41,False
+Cambodia,G_rising,Stable / Rebound / Rising,4.18,4.18,,,,0.0,0.281,0.719,M3: Cohort,0.0,0.281,M3: Cohort / Catch-Up,0.0,0.0,False
+Canada,B_decline_since_2018,Declining,4.47,4.11,9.36,7.84,17.95,0.438,0.163,0.398,M1: Ceiling,0.307,0.42,M2: Erosion / R1,0.333,0.312,False
+Chile,D_recent_fall_only,Declining,6.17,6.21,1.49,2.3,8.46,0.0,0.281,0.719,M3: Cohort,0.402,0.57,M2: Erosion / R1,0.415,0.0,True
+Chinese Taipei,G_rising,Stable / Rebound / Rising,11.17,11.47,15.64,16.68,7.97,0.464,0.15,0.386,M1: Ceiling,0.277,0.386,M2: Erosion / R1,0.304,0.293,False
+Colombia,D2_gradual_decline,Declining,5.98,5.98,6.05,6.05,7.74,0.0,0.281,0.719,M3: Cohort,0.0,0.281,M3: Cohort / Catch-Up,0.442,0.0,True
+Costa Rica,A_long_decline,Declining,10.02,10.7,20.09,22.93,8.51,0.0,0.281,0.719,M3: Cohort,0.414,0.578,M2: Erosion / R1,0.427,0.414,False
+Croatia,D_recent_fall_only,Declining,4.36,4.55,0.38,0.77,8.3,0.356,0.181,0.463,M3: Cohort,0.302,0.429,M2: Erosion / R1,0.331,0.316,False
+Cyprus,C_fall_then_stable,Declining,3.97,4.32,13.99,20.4,11.25,0.0,0.326,0.674,M3: Cohort,0.425,0.601,M2: Erosion / R1,0.428,0.431,False
+Czechia,D_recent_fall_only,Declining,6.68,6.67,4.42,3.4,11.71,0.399,0.168,0.432,M3: Cohort,0.286,0.407,M2: Erosion / R1,0.308,0.304,False
+Denmark,B_decline_since_2018,Declining,5.46,4.82,19.73,19.07,27.98,0.427,0.197,0.375,M1: Ceiling,0.369,0.494,M2: Erosion / R1,0.394,0.38,False
+Dominican Republic,G_rising,Stable / Rebound / Rising,10.37,10.37,9.35,9.35,0.12,0.0,0.281,0.719,M3: Cohort,0.0,0.281,M3: Cohort / Catch-Up,0.427,0.0,True
+Estonia,C_fall_then_stable,Declining,1.7,1.66,1.6,0.7,9.11,0.448,0.155,0.397,M1: Ceiling,0.279,0.391,M2: Erosion / R1,0.304,0.292,False
+Finland,A_long_decline,Declining,2.21,1.35,8.91,6.47,23.1,0.446,0.2,0.353,M1: Ceiling,0.358,0.484,M2: Erosion / R1,0.387,0.378,False
+France,B_decline_since_2018,Declining,1.77,1.41,6.28,4.88,18.7,0.396,0.201,0.403,M3: Cohort,0.356,0.483,M2: Erosion / R1,0.486,0.363,False
+Georgia,G_rising,Stable / Rebound / Rising,15.63,16.02,40.59,42.97,32.16,0.0,0.281,0.719,M3: Cohort,0.416,0.58,M2: Erosion / R1,0.429,0.0,True
+Germany,A_long_decline,Declining,2.21,1.65,9.09,6.92,17.78,0.402,0.191,0.407,M3: Cohort,0.336,0.46,M2: Erosion / R1,0.366,0.347,False
+Greece,A_long_decline,Declining,1.35,0.99,5.82,2.95,15.46,0.0,0.3,0.7,M3: Cohort,0.415,0.583,M2: Erosion / R1,0.427,0.433,False
+Guatemala,E_rise_then_fall,Declining,6.77,6.51,,,,0.0,0.479,0.521,M3: Cohort,0.554,0.768,M2: Erosion / R1,0.507,0.533,False
+Hong Kong (China),A_long_decline,Declining,5.7,5.36,14.22,11.02,22.76,0.446,0.174,0.38,M1: Ceiling,0.323,0.438,M2: Erosion / R1,0.356,0.329,False
+Hungary,A_long_decline,Declining,7.4,7.51,1.56,0.27,10.01,0.367,0.178,0.455,M3: Cohort,0.306,0.43,M2: Erosion / R1,0.333,0.313,False
+Iceland,B_decline_since_2018,Declining,4.09,4.45,8.39,18.42,24.52,0.295,0.281,0.423,M3: Cohort,0.427,0.576,M2: Erosion / R1,0.504,0.485,False
+Indonesia,C_fall_then_stable,Declining,5.77,6.11,10.15,11.9,1.8,0.0,0.281,0.719,M3: Cohort,0.414,0.578,M2: Erosion / R1,0.427,0.0,True
+Ireland,D_recent_fall_only,Declining,4.18,4.29,2.61,1.33,10.26,0.416,0.164,0.42,M3: Cohort,0.289,0.406,M2: Erosion / R1,0.315,0.305,False
+Israel,D_recent_fall_only,Declining,8.1,7.65,19.62,18.51,28.01,0.361,0.203,0.436,M3: Cohort,0.358,0.489,M2: Erosion / R1,0.469,0.365,False
+Italy,A2_early_fall_then_stable,Declining,5.95,6.32,7.58,9.08,0.46,0.379,0.174,0.447,M3: Cohort,0.301,0.423,M2: Erosion / R1,0.326,0.313,False
+Japan,G2_rise_not_sustained,Other,7.68,8.07,4.91,6.29,3.06,0.454,0.153,0.393,M1: Ceiling,0.284,0.394,M2: Erosion / R1,0.314,0.293,False
+Jordan,H_partial_2022_2025_rise,Other,11.48,11.74,34.36,38.74,12.63,0.0,0.281,0.719,M3: Cohort,0.414,0.578,M2: Erosion / R1,0.427,0.0,True
+Kazakhstan,S_stable,Stable / Rebound / Rising,11.35,11.55,12.11,13.38,2.87,0.0,0.281,0.719,M3: Cohort,0.395,0.564,M2: Erosion / R1,0.408,0.42,False
+Korea,A2_early_fall_then_stable,Declining,12.92,13.46,6.98,9.63,1.71,0.454,0.153,0.393,M1: Ceiling,0.294,0.403,M2: Erosion / R1,0.318,0.297,False
+Kosovo,C_fall_then_stable,Declining,2.13,2.41,5.62,6.66,1.89,0.0,0.281,0.719,M3: Cohort,0.396,0.565,M2: Erosion / R1,0.409,0.396,False
+Latvia,A_long_decline,Declining,10.07,9.5,23.57,22.44,31.39,0.388,0.191,0.42,M3: Cohort,0.347,0.475,M2: Erosion / R1,0.372,0.357,False
+Lebanon,H_partial_2018_2025_fall,Other,1.88,2.2,,,,0.0,0.281,0.719,M3: Cohort,0.403,0.57,M2: Erosion / R1,0.416,0.403,False
+Lithuania,D2_gradual_decline,Declining,7.09,7.28,7.64,8.67,0.62,0.375,0.175,0.45,M3: Cohort,0.301,0.424,M2: Erosion / R1,0.327,0.311,False
+Luxembourg,H_partial_2018_2025_fall,Other,0.07,0.13,1.31,2.96,14.26,0.359,0.19,0.451,M3: Cohort,0.313,0.439,M2: Erosion / R1,0.343,0.321,False
+Macao (China),C_fall_then_stable,Declining,6.05,6.05,4.07,4.07,6.26,0.481,0.146,0.373,M1: Ceiling,0.0,0.146,M1: Ceiling (B_sat),0.325,0.0,True
+Malaysia,C_fall_then_stable,Declining,0.94,1.12,3.94,5.17,12.8,0.0,0.293,0.707,M3: Cohort,0.441,0.603,M2: Erosion / R1,0.452,0.0,True
+Malta,D_recent_fall_only,Declining,6.57,6.17,16.39,15.82,22.46,0.361,0.21,0.429,M3: Cohort,0.368,0.502,M2: Erosion / R1,0.473,0.478,False
+Mexico,C_fall_then_stable,Declining,6.82,7.12,8.75,10.63,3.89,0.0,0.281,0.719,M3: Cohort,0.419,0.582,M2: Erosion / R1,0.432,0.0,True
+Moldova,C_fall_then_stable,Declining,2.34,2.54,6.65,7.56,2.76,0.0,0.281,0.719,M3: Cohort,0.419,0.582,M2: Erosion / R1,0.432,0.0,True
+Montenegro,F_rebound,Stable / Rebound / Rising,9.06,9.19,24.79,25.98,12.7,0.0,0.281,0.719,M3: Cohort,0.42,0.583,M2: Erosion / R1,0.434,0.0,True
+Morocco,B_decline_since_2018,Declining,0.0,0.0,,,,0.0,0.349,0.651,M3: Cohort,0.465,0.64,M2: Erosion / R1,0.465,0.458,False
+Netherlands,A_long_decline,Declining,1.54,1.04,5.57,3.3,19.45,0.422,0.209,0.369,M1: Ceiling,0.352,0.482,M2: Erosion / R1,0.375,0.372,False
+New Zealand,D2_gradual_decline,Declining,2.51,2.93,4.89,6.2,2.79,0.411,0.165,0.424,M3: Cohort,0.289,0.407,M2: Erosion / R1,0.315,0.305,False
+North Macedonia,C_fall_then_stable,Declining,2.45,2.45,10.25,10.4,21.11,0.0,0.383,0.617,M3: Cohort,0.0,0.384,M3: Cohort / Catch-Up,0.51,0.0,True
+Norway,B_decline_since_2018,Declining,2.14,1.2,7.64,3.09,30.09,0.429,0.228,0.343,M1: Ceiling,0.397,0.533,M2: Erosion / R1,0.516,0.521,False
+Paraguay,E_rise_then_fall,Declining,2.46,2.46,,,,0.0,0.488,0.512,M3: Cohort,0.086,0.53,M3: Cohort / Catch-Up,0.519,0.0,True
+Peru,E_rise_then_fall,Declining,6.81,6.81,0.87,0.87,13.94,0.0,0.281,0.719,M3: Cohort,0.0,0.281,M3: Cohort / Catch-Up,0.0,0.0,False
+Philippines,G_rising,Stable / Rebound / Rising,2.2,2.2,,,,0.0,0.281,0.719,M3: Cohort,0.0,0.281,M3: Cohort / Catch-Up,0.0,0.0,False
+Poland,C_fall_then_stable,Declining,5.17,5.14,4.27,2.01,12.17,0.407,0.166,0.427,M3: Cohort,0.295,0.414,M2: Erosion / R1,0.322,0.308,False
+Portugal,B_decline_since_2018,Declining,1.37,1.13,3.88,2.29,19.22,0.409,0.2,0.391,M1: Ceiling,0.367,0.493,M2: Erosion / R1,0.502,0.371,False
+Qatar,G_rising,Stable / Rebound / Rising,10.6,9.0,12.76,12.76,1.53,0.0,0.299,0.701,M3: Cohort,0.0,0.281,M3: Cohort / Catch-Up,0.0,0.0,False
+Romania,S_stable,Stable / Rebound / Rising,6.34,6.61,6.27,7.82,3.11,0.0,0.281,0.719,M3: Cohort,0.394,0.564,M2: Erosion / R1,0.407,0.419,False
+Saudi Arabia,S_stable,Stable / Rebound / Rising,0.28,0.28,,,,0.0,0.281,0.719,M3: Cohort,0.0,0.281,M3: Cohort / Catch-Up,0.0,0.0,False
+Serbia,D_recent_fall_only,Declining,7.72,7.48,10.09,8.81,21.54,0.0,0.281,0.719,M3: Cohort,0.425,0.587,M2: Erosion / R1,0.439,0.323,False
+Singapore,D_recent_fall_only,Declining,6.35,6.4,4.65,5.08,4.1,0.522,0.134,0.344,M1: Ceiling,0.273,0.371,M2: Erosion / R1,0.303,0.274,False
+Slovak Republic,C_fall_then_stable,Declining,6.48,6.8,12.54,13.86,4.53,0.355,0.181,0.464,M3: Cohort,0.304,0.43,M2: Erosion / R1,0.329,0.316,False
+Slovenia,E_rise_then_fall,Declining,5.63,4.42,20.73,18.99,34.32,0.443,0.216,0.341,M1: Ceiling,0.388,0.522,M2: Erosion / R1,0.516,0.529,False
+Spain,H_partial_2022_2025_fall,Other,2.68,2.12,10.69,9.68,19.7,0.397,0.203,0.4,M3: Cohort,0.369,0.496,M2: Erosion / R1,0.496,0.371,False
+Sweden,E_rise_then_fall,Declining,3.49,3.44,13.33,13.33,24.88,0.431,0.198,0.37,M1: Ceiling,0.346,0.476,M2: Erosion / R1,0.395,0.385,False
+Switzerland,A_long_decline,Declining,3.4,4.07,2.56,4.74,5.79,0.395,0.17,0.435,M3: Cohort,0.303,0.422,M2: Erosion / R1,0.336,0.307,False
+Thailand,F_rebound,Stable / Rebound / Rising,12.87,14.28,31.25,35.67,20.93,0.0,0.281,0.719,M3: Cohort,0.405,0.572,M2: Erosion / R1,0.418,0.405,False
+Türkiye,G2_rise_not_sustained,Other,23.11,23.27,35.41,36.49,25.49,0.355,0.181,0.464,M3: Cohort,0.32,0.443,M2: Erosion / R1,0.345,0.0,True
+United Arab Emirates,G_rising,Stable / Rebound / Rising,13.58,13.86,33.69,35.44,24.77,0.0,0.281,0.719,M3: Cohort,0.402,0.57,M2: Erosion / R1,0.415,0.257,False
+United Kingdom,C_fall_then_stable,Declining,3.63,3.8,6.97,7.7,0.28,0.42,0.163,0.417,M1: Ceiling,0.282,0.399,M2: Erosion / R1,0.305,0.301,False
+United States,D2_gradual_decline,Declining,8.75,8.82,2.66,3.71,6.44,0.415,0.164,0.421,M3: Cohort,0.303,0.418,M2: Erosion / R1,0.323,0.0,True
+Uruguay,S_stable,Stable / Rebound / Rising,6.98,6.2,9.81,9.81,4.09,0.0,0.291,0.709,M3: Cohort,0.0,0.281,M3: Cohort / Catch-Up,0.445,0.0,True

@@ -1,0 +1,17 @@
+{
+  "beta_meta_L2": 0.35,
+  "n_systems": 74,
+  "median_rmse_L1": 5.73,
+  "median_rmse_L2_R1": 5.67,
+  "median_oos25_null": 10.75,
+  "median_oos25_L1": 7.64,
+  "median_oos25_L2_R1": 7.83,
+  "wilcoxon_L2_vs_null_all_p": 0.119279,
+  "wilcoxon_L2_vs_null_declining_p": 0.0001699,
+  "n_systems_where_P3_dampens_R1": 19,
+  "counts_L2_modes": {
+    "M2: Erosion / R1": 61,
+    "M3: Cohort / Catch-Up": 12,
+    "M1: Ceiling (B_sat)": 1
+  }
+}

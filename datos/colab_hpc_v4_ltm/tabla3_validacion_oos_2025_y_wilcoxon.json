@@ -1,0 +1,46 @@
+{
+  "n_systems_total": 74,
+  "median_mape_pct": 0.92,
+  "median_rmse_full_2p": 5.73,
+  "median_rmse_covid_1p": 6.4,
+  "pct_bic_prefers_full": 40.5,
+  "wilcoxon_insample_p": 0.16677,
+  "n_oos_2025": 66,
+  "median_oos_2025_err_full": 7.64,
+  "median_oos_2025_err_null": 10.75,
+  "pct_oos_2025_full_wins": 56.1,
+  "wilcoxon_oos_2025_all_p": 0.046162,
+  "wilcoxon_oos_2025_declining_p": 9.422e-06,
+  "top_outliers": [
+    {
+      "country": "T\u00fcrkiye",
+      "group": "G2_rise_not_sustained",
+      "rmse_full_2p": 23.11,
+      "rmse_covid_1p": 19.79
+    },
+    {
+      "country": "Albania",
+      "group": "Unclassified",
+      "rmse_full_2p": 20.71,
+      "rmse_covid_1p": 19.91
+    },
+    {
+      "country": "Georgia",
+      "group": "G_rising",
+      "rmse_full_2p": 15.63,
+      "rmse_covid_1p": 12.01
+    },
+    {
+      "country": "United Arab Emirates",
+      "group": "G_rising",
+      "rmse_full_2p": 13.58,
+      "rmse_covid_1p": 10.0
+    },
+    {
+      "country": "Korea",
+      "group": "A2_early_fall_then_stable",
+      "rmse_full_2p": 12.92,
+      "rmse_covid_1p": 10.91
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PISA-OCDE System Dynamics & LTM v4 Interactive Policy Simulator (74 Systems)</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 24px; background: #f8fafc; color: #0f172a; }
+  h1 { font-size: 1.45rem; color: #0c2340; margin-bottom: 4px; }
+  .sub { color: #475569; font-size: 0.9rem; margin-bottom: 18px; }
+  .grid { display: grid; grid-template-columns: 320px 1fr; gap: 20px; }
+  .card { background: white; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  label { display: block; font-size: 0.85rem; font-weight: 600; margin-top: 10px; }
+  select, input[type=range] { width: 100%; margin-top: 4px; }
+  .val { float: right; color: #0f766e; font-weight: 700; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  .kpi { background: #f1f5f9; border-radius: 8px; padding: 10px; text-align: center; }
+  .kpi .lbl { font-size: 0.72rem; color: #475569; text-transform: uppercase; }
+  .kpi .num { font-size: 1.15rem; font-weight: 700; color: #0c2340; margin-top: 2px; }
+  .legend { display: flex; gap: 18px; justify-content: center; font-size: 0.82rem; margin: 6px 0 10px 0; flex-wrap: wrap; }
+  .dot { display: inline-block; width: 12px; height: 3px; vertical-align: middle; margin-right: 5px; }
+  svg { width: 100%; height: 270px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>PISA-OCDE System Dynamics & Loops That Matter (LTM v4) Simulator</h1>
+<div class="sub">Interactive 6-stock RK4 counterfactual simulator calibrated across 74 education systems (2012–2035).</div>
+<div class="grid">
+  <div class="card">
+    <label for="country">Education System (74 Calibrated)</label>
+    <select id="country"></select>
+    <div id="meta" style="font-size:0.78rem;color:#475569;margin-top:6px;"></div>
+
+    <label>Phone Policy Boost (P1) <span class="val" id="v_ph">+0.40</span></label>
+    <input type="range" id="ph" min="0" max="0.70" step="0.05" value="0.40">
+
+    <label>School Autonomy Boost <span class="val" id="v_au">+0.25</span></label>
+    <input type="range" id="au" min="0" max="0.50" step="0.05" value="0.25">
+
+    <label>Expenditure Boost (100k PPP) <span class="val" id="v_ex">+0.20</span></label>
+    <input type="range" id="ex" min="0" max="0.60" step="0.05" value="0.20">
+
+    <label>Pedagogical Reform Boost <span class="val" id="v_ped">+0.10</span></label>
+    <input type="range" id="ped" min="0" max="0.14" step="0.01" value="0.10">
+
+    <label>LTM Level 2 Coupling (&beta;<sub>meta</sub>) <span class="val" id="v_beta">0.35</span></label>
+    <input type="range" id="beta" min="0" max="0.50" step="0.05" value="0.35">
+  </div>
+  <div class="card">
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">BAU 2035</div><div class="num" id="k_bau">--</div></div>
+      <div class="kpi"><div class="lbl">Policy 2035</div><div class="num" id="k_pol">--</div></div>
+      <div class="kpi"><div class="lbl">2035 Gain</div><div class="num" id="k_gain">--</div></div>
+      <div class="kpi"><div class="lbl">R1 2035 (Policy)</div><div class="num" id="k_r1">--</div></div>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:#c0392b"></i>BAU Competency C<sub>2</sub></span>
+      <span><i class="dot" style="background:#0f766e"></i>Policy Competency C<sub>2</sub></span>
+      <span><i class="dot" style="background:#2471a3"></i>LTM R<sub>1</sub> Share (BAU)</span>
+      <span><i class="dot" style="background:#d68910"></i>LTM R<sub>1</sub> Share (Policy)</span>
+    </div>
+    <svg id="chart_c2" viewBox="0 0 700 260"></svg>
+    <div style="height:10px"></div>
+    <svg id="chart_ltm" viewBox="0 0 700 220"></svg>
+  </div>
+</div>
+<script>
+const DATA = [{"country": "Albania", "group": "Unclassified", "archetype": "Other", "g_base": 35.85, "delta_cog": 0.0, "bau_2035": 377.49, "p3_2035": 404.95, "l2_mode": "M3: Cohort / Catch-Up", "rmse_l2": 20.71, "oos25_l2": 99.84, "c0_approx": 372.5}, {"country": "Argentina", "group": "D_recent_fall_only", "archetype": "Declining", "g_base": 36.71, "delta_cog": 0.0, "bau_2035": 368.82, "p3_2035": 409.43, "l2_mode": "M2: Erosion / R1", "rmse_l2": 8.47, "oos25_l2": 2.68, "c0_approx": 380.8}, {"country": "Australia", "group": "A_long_decline", "archetype": "Declining", "g_base": 49.52, "delta_cog": 0.0, "bau_2035": 484.82, "p3_2035": 490.75, "l2_mode": "M2: Erosion / R1", "rmse_l2": 6.76, "oos25_l2": 5.48, "c0_approx": 496.8}, {"country": "Austria", "group": "D_recent_fall_only", "archetype": "Declining", "g_base": 45.53, "delta_cog": 0.0, "bau_2035": 471.8, "p3_2035": 477.46, "l2_mode": "M2: Erosion / R1", "rmse_l2": 5.36, "oos25_l2": 3.91, "c0_approx": 483.8}, {"country": "Belgium", "group": "B_decline_since_2018", "archetype": "Declining", "g_base": 47.87, "delta_cog": 0.0086, "bau_2035": 470.59, "p3_2035": 477.85, "l2_mode": "M2: Erosion / R1", "rmse_l2": 1.72, "oos25_l2": 3.29, "c0_approx": 482.6}, {"country": "Brazil", "group": "S_stable", "archetype": "Stable / Rebound / Rising", "g_base": 34.7, "delta_cog": 0.0, "bau_2035": 380.08, "p3_2035": 400.31, "l2_mode": "M2: Erosion / R1", "rmse_l2": 10.22, "oos25_l2": 15.77, "c0_approx": 375.1}, {"country": "Brunei Darussalam", "group": "G_rising", "archetype": "Stable / Rebound / Rising", "g_base": 60.05, "delta_cog": 0.0709, "bau_2035": 385.66, "p3_2035": 429.4, "l2_mode": "M3: Cohort / Catch-Up", "rmse_l2": 0.0, "oos25_l2": null, "c0_approx": 380.7}, {"country": "Bulgaria", "group": "A_long_decline", "archetype": "Declining", "g_base": 33.11, "delta_cog": 0.0, "bau_2035": 387.98, "p3_2035": 415.12, "l2_mode": "M2: Erosion / R1", "rmse_l2": 3.58, "oos25_l2": 2.85, "c0_approx": 400.0}, {"country": "Cambodia", "group": "G_rising", "archetype": "Stable / Rebound / Rising", "g_base": 46.09, "delta_cog": 0.0, "bau_2035": 370.1, "p3_2035": 423.36, "l2_mode": "M3: Cohort / Catch-Up", "rmse_l2": 4.18, "oos25_l2": null, "c0_approx": 365.1}, {"country": "Canada", "group": "B_decline_since_2018", "archetype": "Declining", "g_base": 56.76, "delta_cog": 0.0059, "bau_2035": 493.39, "p3_2035": 507.59, "l2_mode": "M2: Erosion / R1", "rmse_l2": 4.11, "oos25_l2": 7.84, "c0_approx": 505.4}, {"country": "Chile", "group": "D_recent_fall_only", "archetype": "Declining", "g_base": 38.97, "delta_cog": 0.0, "bau_2035": 418.17, "p3_2035": 444.48, "l2_mode": "M2: Erosion / R1", "rmse_l2": 6.21, "oos25_l2": 2.3, "c0_approx": 430.2}, {"country": "Chinese Taipei", "group": "G_rising", "archetype": "Stable / Rebound / Rising", "g_base": 61.42, "delta_cog": 0.0, "bau_2035": 513.29, "p3_2035": 522.23, "l2_mode": "M2: Erosion / R1", "rmse_l2": 11.47, "oos25_l2": 16.68, "c0_approx": 508.3}, {"country": "Colombia", "group": "D2_gradual_decline", "archetype": "Declining", "g_base": 39.94, "delta_cog": 0.0, "bau_2035": 381.47, "p3_2035": 426.58, "l2_mode": "M3: Cohort / Catch-Up", "rmse_l2": 5.98, "oos25_l2": 6.05, "c0_approx": 393.5}, {"country": "Costa Rica", "group": "A_long_decline", "archetype": "Declining", "g_base": 34.73, "delta_cog": 0.0, "bau_2035": 382.85, "p3_2035": 411.05, "l2_mode": "M2: Erosion / R1", "rmse_l2": 10.7, "oos25_l2": 22.93, "c0_approx": 394.9}, {"country": "Croatia", "group": "D_recent_fall_only", "archetype": "Declining", "g_base": 41.63, "delta_cog": 0.0, "bau_2035": 450.68, "p3_2035": 467.97, "l2_mode": "M2: Erosion / R1", "rmse_l2": 4.55, "oos25_l2": 0.77, "c0_approx": 462.7}, {"country": "Cyprus", "group": "C_fall_then_stable", "archetype": "Declining", "g_base": 35.03, "delta_cog": 0.0296, "bau_2035": 367.56, "p3_2035": 377.28, "l2_mode": "M2: Erosion / R1", "rmse_l2": 4.32, "oos25_l2": 20.4, "c0_approx": 379.6}, {"country": "Czechia", "group": "D_recent_fall_only", "archetype": "Declining", "g_base": 47.41, "delta_cog": 0.0, "bau_2035": 476.52, "p3_2035": 486.07, "l2_mode": "M2: Erosion / R1", "rmse_l2": 6.67, "oos25_l2": 3.4, "c0_approx": 488.5}, {"country": "Denmark", "group": "B_decline_since_2018", "archetype": "Declining", "g_base": 58.27, "delta_cog": 0.042, "bau_2035": 458.87, "p3_2035": 472.05, "l2_mode": "M2: Erosion / R1", "rmse_l2": 4.82, "oos25_l2": 19.07, "c0_approx": 470.9}, {"country": "Dominican Republic", "group": "G_rising", "archetype": "Stable / Rebound / Rising", "g_base": 35.26, "delta_cog": 0.0, "bau_2035": 332.68, "p3_2035": 371.0, "l2_mode": "M3: Cohort / Catch-Up", "rmse_l2": 10.37, "oos25_l2": 9.35, "c0_approx": 327.7}, {"country": "Estonia", "group": "C_fall_then_stable", "archetype": "Declining", "g_base": 59.55, "delta_cog": 0.0, "bau_2035": 505.77, "p3_2035": 518.19, "l2_mode": "M2: Erosion / R1", "rmse_l2": 1.66, "oos25_l2": 0.7, "c0_approx": 517.8}, {"country": "Finland", "group": "A_long_decline", "archetype": "Declining", "g_base": 64.25, "delta_cog": 0.0561, "bau_2035": 466.04, "p3_2035": 476.37, "l2_mode": "M2: Erosion / R1", "rmse_l2": 1.35, "oos25_l2": 6.47, "c0_approx": 478.0}, {"country": "France", "group": "B_decline_since_2018", "archetype": "Declining", "g_base": 51.48, "delta_cog": 0.0323, "bau_2035": 447.81, "p3_2035": 468.32, "l2_mode": "M2: Erosion / R1", "rmse_l2": 1.41, "oos25_l2": 4.88, "c0_approx": 459.8}, {"country": "Georgia", "group": "G_rising", "archetype": "Stable / Rebound / Rising", "g_base": 35.81, "delta_cog": 0.0, "bau_2035": 367.99, "p3_2035": 409.62, "l2_mode": "M2: Erosion / R1", "rmse_l2": 16.02, "oos25_l2": 42.97, "c0_approx": 363.0}, {"country": "Germany", "group": "A_long_decline", "archetype": "Declining", "g_base": 50.81, "delta_cog": 0.0239, "bau_2035": 459.58, "p3_2035": 475.31, "l2_mode": "M2: Erosion / R1", "rmse_l2": 1.65, "oos25_l2": 6.92, "c0_approx": 471.6}, {"country": "Greece", "group": "A_long_decline", "archetype": "Declining", "g_base": 38.05, "delta_cog": 0.0108, "bau_2035": 406.91, "p3_2035": 442.92, "l2_mode": "M2: Erosion / R1", "rmse_l2": 0.99, "oos25_l2": 2.95, "c0_approx": 418.9}, {"country": "Guatemala", "group": "E_rise_then_fall", "archetype": "Declining", "g_base": 67.64, "delta_cog": 0.14, "bau_2035": 296.63, "p3_2035": 363.73, "l2_mode": "M2: Erosion / R1", "rmse_l2": 6.51, "oos25_l2": null, "c0_approx": 308.6}, {"country": "Hong Kong (China)", "group": "A_long_decline", "archetype": "Declining", "g_base": 61.38, "delta_cog": 0.0195, "bau_2035": 490.27, "p3_2035": 505.24, "l2_mode": "M2: Erosion / R1", "rmse_l2": 5.36, "oos25_l2": 11.02, "c0_approx": 502.3}, {"country": "Hungary", "group": "A_long_decline", "archetype": "Declining", "g_base": 43.63, "delta_cog": 0.0, "bau_2035": 456.88, "p3_2035": 475.66, "l2_mode": "M2: Erosion / R1", "rmse_l2": 7.51, "oos25_l2": 0.27, "c0_approx": 468.9}, {"country": "Iceland", "group": "B_decline_since_2018", "archetype": "Declining", "g_base": 53.89, "delta_cog": 0.0739, "bau_2035": 385.88, "p3_2035": 421.38, "l2_mode": "M2: Erosion / R1", "rmse_l2": 4.45, "oos25_l2": 18.42, "c0_approx": 397.9}, {"country": "Indonesia", "group": "C_fall_then_stable", "archetype": "Declining", "g_base": 35.28, "delta_cog": 0.0, "bau_2035": 353.01, "p3_2035": 394.0, "l2_mode": "M2: Erosion / R1", "rmse_l2": 6.11, "oos25_l2": 11.9, "c0_approx": 365.0}, {"country": "Ireland", "group": "D_recent_fall_only", "archetype": "Declining", "g_base": 51.9, "delta_cog": 0.0, "bau_2035": 487.81, "p3_2035": 499.64, "l2_mode": "M2: Erosion / R1", "rmse_l2": 4.29, "oos25_l2": 1.33, "c0_approx": 499.8}, {"country": "Israel", "group": "D_recent_fall_only", "archetype": "Declining", "g_base": 43.9, "delta_cog": 0.0223, "bau_2035": 427.76, "p3_2035": 451.88, "l2_mode": "M2: Erosion / R1", "rmse_l2": 7.65, "oos25_l2": 18.51, "c0_approx": 439.8}, {"country": "Italy", "group": "A2_early_fall_then_stable", "archetype": "Declining", "g_base": 44.09, "delta_cog": 0.0, "bau_2035": 462.63, "p3_2035": 475.84, "l2_mode": "M2: Erosion / R1", "rmse_l2": 6.32, "oos25_l2": 9.08, "c0_approx": 474.6}, {"country": "Japan", "group": "G2_rise_not_sustained", "archetype": "Other", "g_base": 60.69, "delta_cog": 0.0, "bau_2035": 509.74, "p3_2035": 524.7, "l2_mode": "M2: Erosion / R1", "rmse_l2": 8.07, "oos25_l2": 6.29, "c0_approx": 504.7}, {"country": "Jordan", "group": "H_partial_2022_2025_rise", "archetype": "Other", "g_base": 35.34, "delta_cog": 0.0, "bau_2035": 354.62, "p3_2035": 395.69, "l2_mode": "M2: Erosion / R1", "rmse_l2": 11.74, "oos25_l2": 38.74, "c0_approx": 349.6}, {"country": "Kazakhstan", "group": "S_stable", "archetype": "Stable / Rebound / Rising", "g_base": 35.86, "delta_cog": 0.0, "bau_2035": 384.72, "p3_2035": 418.8, "l2_mode": "M2: Erosion / R1", "rmse_l2": 11.55, "oos25_l2": 13.38, "c0_approx": 379.7}, {"country": "Korea", "group": "A2_early_fall_then_stable", "archetype": "Declining", "g_base": 59.66, "delta_cog": 0.0, "bau_2035": 509.2, "p3_2035": 521.0, "l2_mode": "M2: Erosion / R1", "rmse_l2": 13.46, "oos25_l2": 9.63, "c0_approx": 521.2}, {"country": "Kosovo", "group": "C_fall_then_stable", "archetype": "Declining", "g_base": 30.1, "delta_cog": 0.0, "bau_2035": 327.72, "p3_2035": 352.16, "l2_mode": "M2: Erosion / R1", "rmse_l2": 2.41, "oos25_l2": 6.66, "c0_approx": 339.7}, {"country": "Latvia", "group": "A_long_decline", "archetype": "Declining", "g_base": 49.79, "delta_cog": 0.0208, "bau_2035": 454.7, "p3_2035": 472.53, "l2_mode": "M2: Erosion / R1", "rmse_l2": 9.5, "oos25_l2": 22.44, "c0_approx": 466.7}, {"country": "Lebanon", "group": "H_partial_2018_2025_fall", "archetype": "Other", "g_base": 31.83, "delta_cog": 0.0, "bau_2035": 343.1, "p3_2035": 368.96, "l2_mode": "M2: Erosion / R1", "rmse_l2": 2.2, "oos25_l2": null, "c0_approx": 338.1}, {"country": "Lithuania", "group": "D2_gradual_decline", "archetype": "Declining", "g_base": 45.22, "delta_cog": 0.0, "bau_2035": 460.94, "p3_2035": 478.65, "l2_mode": "M2: Erosion / R1", "rmse_l2": 7.28, "oos25_l2": 8.67, "c0_approx": 472.9}, {"country": "Luxembourg", "group": "H_partial_2018_2025_fall", "archetype": "Other", "g_base": 42.89, "delta_cog": 0.0088, "bau_2035": 445.02, "p3_2035": 465.98, "l2_mode": "M2: Erosion / R1", "rmse_l2": 0.13, "oos25_l2": 2.96, "c0_approx": 440.0}, {"country": "Macao (China)", "group": "C_fall_then_stable", "archetype": "Declining", "g_base": 68.87, "delta_cog": 0.0, "bau_2035": 517.33, "p3_2035": 530.93, "l2_mode": "M1: Ceiling (B_sat)", "rmse_l2": 6.05, "oos25_l2": 4.07, "c0_approx": 529.3}, {"country": "Malaysia", "group": "C_fall_then_stable", "archetype": "Declining", "g_base": 40.17, "delta_cog": 0.0061, "bau_2035": 384.3, "p3_2035": 428.48, "l2_mode": "M2: Erosion / R1", "rmse_l2": 1.12, "oos25_l2": 5.17, "c0_approx": 396.3}, {"country": "Malta", "group": "D_recent_fall_only", "archetype": "Declining", "g_base": 42.8, "delta_cog": 0.0313, "bau_2035": 414.13, "p3_2035": 425.93, "l2_mode": "M2: Erosion / R1", "rmse_l2": 6.17, "oos25_l2": 15.82, "c0_approx": 426.1}, {"country": "Mexico", "group": "C_fall_then_stable", "archetype": "Declining", "g_base": 37.76, "delta_cog": 0.0, "bau_2035": 384.18, "p3_2035": 430.94, "l2_mode": "M2: Erosion / R1", "rmse_l2": 7.12, "oos25_l2": 10.63, "c0_approx": 396.2}, {"country": "Moldova", "group": "C_fall_then_stable", "archetype": "Declining", "g_base": 36.83, "delta_cog": 0.0, "bau_2035": 383.65, "p3_2035": 426.02, "l2_mode": "M2: Erosion / R1", "rmse_l2": 2.54, "oos25_l2": 7.56, "c0_approx": 395.6}, {"country": "Montenegro", "group": "F_rebound", "archetype": "Stable / Rebound / Rising", "g_base": 36.9, "delta_cog": 0.0, "bau_2035": 388.9, "p3_2035": 418.99, "l2_mode": "M2: Erosion / R1", "rmse_l2": 9.19, "oos25_l2": 25.98, "c0_approx": 383.9}, {"country": "Morocco", "group": "B_decline_since_2018", "archetype": "Declining", "g_base": 39.7, "delta_cog": 0.0362, "bau_2035": 307.53, "p3_2035": 360.75, "l2_mode": "M2: Erosion / R1", "rmse_l2": 0.0, "oos25_l2": null, "c0_approx": 319.5}, {"country": "Netherlands", "group": "A_long_decline", "archetype": "Declining", "g_base": 56.73, "delta_cog": 0.0635, "bau_2035": 453.14, "p3_2035": 460.29, "l2_mode": "M2: Erosion / R1", "rmse_l2": 1.04, "oos25_l2": 3.3, "c0_approx": 465.1}, {"country": "New Zealand", "group": "D2_gradual_decline", "archetype": "Declining", "g_base": 51.57, "delta_cog": 0.0, "bau_2035": 484.58, "p3_2035": 497.83, "l2_mode": "M2: Erosion / R1", "rmse_l2": 2.93, "oos25_l2": 6.2, "c0_approx": 496.6}, {"country": "North Macedonia", "group": "C_fall_then_stable", "archetype": "Declining", "g_base": 52.38, "delta_cog": 0.0567, "bau_2035": 328.23, "p3_2035": 398.86, "l2_mode": "M3: Cohort / Catch-Up", "rmse_l2": 2.45, "oos25_l2": 10.4, "c0_approx": 340.2}, {"country": "Norway", "group": "B_decline_since_2018", "archetype": "Declining", "g_base": 64.46, "delta_cog": 0.0819, "bau_2035": 433.49, "p3_2035": 454.34, "l2_mode": "M2: Erosion / R1", "rmse_l2": 1.2, "oos25_l2": 3.09, "c0_approx": 445.5}, {"country": "Paraguay", "group": "E_rise_then_fall", "archetype": "Declining", "g_base": 75.39, "delta_cog": 0.14, "bau_2035": 295.53, "p3_2035": 395.06, "l2_mode": "M3: Cohort / Catch-Up", "rmse_l2": 2.46, "oos25_l2": null, "c0_approx": 307.5}, {"country": "Peru", "group": "E_rise_then_fall", "archetype": "Declining", "g_base": 42.07, "delta_cog": 0.0, "bau_2035": 380.69, "p3_2035": 429.58, "l2_mode": "M3: Cohort / Catch-Up", "rmse_l2": 6.81, "oos25_l2": 0.87, "c0_approx": 392.7}, {"country": "Philippines", "group": "G_rising", "archetype": "Stable / Rebound / Rising", "g_base": 41.37, "delta_cog": 0.0, "bau_2035": 374.61, "p3_2035": 413.59, "l2_mode": "M3: Cohort / Catch-Up", "rmse_l2": 2.2, "oos25_l2": null, "c0_approx": 369.6}, {"country": "Poland", "group": "C_fall_then_stable", "archetype": "Declining", "g_base": 50.52, "delta_cog": 0.0, "bau_2035": 483.99, "p3_2035": 498.27, "l2_mode": "M2: Erosion / R1", "rmse_l2": 5.14, "oos25_l2": 2.01, "c0_approx": 496.0}, {"country": "Portugal", "group": "B_decline_since_2018", "archetype": "Declining", "g_base": 55.36, "delta_cog": 0.0365, "bau_2035": 450.67, "p3_2035": 472.37, "l2_mode": "M2: Erosion / R1", "rmse_l2": 1.13, "oos25_l2": 2.29, "c0_approx": 462.7}, {"country": "Qatar", "group": "G_rising", "archetype": "Stable / Rebound / Rising", "g_base": 43.41, "delta_cog": 0.0095, "bau_2035": 394.38, "p3_2035": 418.61, "l2_mode": "M3: Cohort / Catch-Up", "rmse_l2": 9.0, "oos25_l2": 12.76, "c0_approx": 389.4}, {"country": "Romania", "group": "S_stable", "archetype": "Stable / Rebound / Rising", "g_base": 35.46, "delta_cog": 0.0, "bau_2035": 397.63, "p3_2035": 429.92, "l2_mode": "M2: Erosion / R1", "rmse_l2": 6.61, "oos25_l2": 7.82, "c0_approx": 392.6}, {"country": "Saudi Arabia", "group": "S_stable", "archetype": "Stable / Rebound / Rising", "g_base": 39.41, "delta_cog": 0.0, "bau_2035": 397.78, "p3_2035": 420.69, "l2_mode": "M3: Cohort / Catch-Up", "rmse_l2": 0.28, "oos25_l2": null, "c0_approx": 392.8}, {"country": "Serbia", "group": "D_recent_fall_only", "archetype": "Declining", "g_base": 38.65, "delta_cog": 0.0, "bau_2035": 406.4, "p3_2035": 447.14, "l2_mode": "M2: Erosion / R1", "rmse_l2": 7.48, "oos25_l2": 8.81, "c0_approx": 418.4}, {"country": "Singapore", "group": "D_recent_fall_only", "archetype": "Declining", "g_base": 79.35, "delta_cog": 0.0, "bau_2035": 541.28, "p3_2035": 551.21, "l2_mode": "M2: Erosion / R1", "rmse_l2": 6.4, "oos25_l2": 5.08, "c0_approx": 553.3}, {"country": "Slovak Republic", "group": "C_fall_then_stable", "archetype": "Declining", "g_base": 41.34, "delta_cog": 0.0, "bau_2035": 447.63, "p3_2035": 464.26, "l2_mode": "M2: Erosion / R1", "rmse_l2": 6.8, "oos25_l2": 13.86, "c0_approx": 459.6}, {"country": "Slovenia", "group": "E_rise_then_fall", "archetype": "Declining", "g_base": 67.07, "delta_cog": 0.0791, "bau_2035": 449.49, "p3_2035": 460.98, "l2_mode": "M2: Erosion / R1", "rmse_l2": 4.42, "oos25_l2": 18.99, "c0_approx": 461.5}, {"country": "Spain", "group": "H_partial_2022_2025_fall", "archetype": "Other", "g_base": 53.05, "delta_cog": 0.0348, "bau_2035": 444.95, "p3_2035": 469.44, "l2_mode": "M2: Erosion / R1", "rmse_l2": 2.12, "oos25_l2": 9.68, "c0_approx": 439.9}, {"country": "Sweden", "group": "E_rise_then_fall", "archetype": "Declining", "g_base": 59.41, "delta_cog": 0.0453, "bau_2035": 457.19, "p3_2035": 468.65, "l2_mode": "M2: Erosion / R1", "rmse_l2": 3.44, "oos25_l2": 13.33, "c0_approx": 469.2}, {"country": "Switzerland", "group": "A_long_decline", "archetype": "Declining", "g_base": 49.18, "delta_cog": 0.0, "bau_2035": 477.42, "p3_2035": 498.59, "l2_mode": "M2: Erosion / R1", "rmse_l2": 4.07, "oos25_l2": 4.74, "c0_approx": 489.4}, {"country": "Thailand", "group": "F_rebound", "archetype": "Stable / Rebound / Rising", "g_base": 31.99, "delta_cog": 0.0, "bau_2035": 375.19, "p3_2035": 401.17, "l2_mode": "M2: Erosion / R1", "rmse_l2": 14.28, "oos25_l2": 35.67, "c0_approx": 370.2}, {"country": "T\u00fcrkiye", "group": "G2_rise_not_sustained", "archetype": "Other", "g_base": 44.02, "delta_cog": 0.0, "bau_2035": 445.03, "p3_2035": 474.43, "l2_mode": "M2: Erosion / R1", "rmse_l2": 23.27, "oos25_l2": 36.49, "c0_approx": 440.0}, {"country": "United Arab Emirates", "group": "G_rising", "archetype": "Stable / Rebound / Rising", "g_base": 38.05, "delta_cog": 0.0, "bau_2035": 420.47, "p3_2035": 442.2, "l2_mode": "M2: Erosion / R1", "rmse_l2": 13.86, "oos25_l2": 35.44, "c0_approx": 415.5}, {"country": "United Kingdom", "group": "C_fall_then_stable", "archetype": "Declining", "g_base": 50.54, "delta_cog": 0.0, "bau_2035": 486.52, "p3_2035": 492.66, "l2_mode": "M2: Erosion / R1", "rmse_l2": 3.8, "oos25_l2": 7.7, "c0_approx": 498.5}, {"country": "United States", "group": "D2_gradual_decline", "archetype": "Declining", "g_base": 50.75, "delta_cog": 0.0, "bau_2035": 480.5, "p3_2035": 492.89, "l2_mode": "M2: Erosion / R1", "rmse_l2": 8.82, "oos25_l2": 3.71, "c0_approx": 492.5}, {"country": "Uruguay", "group": "S_stable", "archetype": "Stable / Rebound / Rising", "g_base": 42.0, "delta_cog": 0.0052, "bau_2035": 394.77, "p3_2035": 441.54, "l2_mode": "M3: Cohort / Catch-Up", "rmse_l2": 6.2, "oos25_l2": 9.81, "c0_approx": 389.8}];
+const sel = document.getElementById("country");
+DATA.forEach((d, i) => {
+  const o = document.createElement("option");
+  o.value = i;
+  o.textContent = `${d.country} (${d.l2_mode})`;
+  if (d.country === "Colombia") o.selected = true;
+  sel.appendChild(o);
+});
+
+function pDig(t) {
+  const base = 0.25 + 0.55 / (1 + Math.exp(-0.45 * (t - 2016.5)));
+  const ia = t < 2022 ? 0 : 0.28 * (1 - Math.exp(-(t - 2022) / 2.2));
+  return Math.min(1.0, base + ia);
+}
+
+function runSim(d, pol, beta) {
+  const c0 = d.c0_approx, dt = 0.25, t0 = 2012, t1 = 2035;
+  let c1 = c0 - 12, c2 = c0, dc = 0.22;
+  const gBase = d.g_base, dCog = d.delta_cog, drag = 0.35, gamma0 = 0.065, techo = 700;
+  const out = [];
+  for (let t = t0; t <= t1 + 1e-6; t += dt) {
+    const act = t >= 2026 ? 1 : 0;
+    const ph = Math.min(1.0, 0.30 + act * pol.ph);
+    const au = Math.min(1.0, 0.40 + act * pol.au);
+    const ex = Math.min(1.6, 0.85 + act * pol.ex);
+    const pm = 1.0 + act * pol.ped;
+    const mit = Math.min(0.85, 0.45 * (0.45 * ph + 0.35 * au + 0.20 * Math.min(1.0, ex)));
+    const vuln = beta > 0 ? Math.max(0, (c0 - c2) / 60.0) : 0;
+    const dObj = Math.min(1.0, Math.max(0.05, pDig(t) * (1 - mit) * (1 + beta * vuln)));
+    const covid = (t >= 2020.2 && t <= 2021.8) ? 0.12 : 0;
+    const fAtt = Math.max(0.30, 1 - drag * dc) * (1 - covid);
+    const s2 = Math.max(0, Math.min(1, (techo - c2) / 260));
+    const g2 = gBase * (0.90 + 0.12 * Math.min(1.2, ex)) * pm * fAtt * s2;
+    const o2 = gamma0 + dCog * dc;
+    const lsBsat = (gBase * (0.90 + 0.12 * Math.min(1.2, ex)) * pm * fAtt / 260) * (s2 > 0 && s2 < 1 ? 1 : 0);
+    const lsBeros = o2;
+    const lsBcoh = 1 / 6.0;
+    let lsR1 = 0;
+    if (beta > 0 && c2 < c0) {
+      const dD = (pDig(t) * (1 - mit) * beta / 60) / 2;
+      const dC = gBase * (0.90 + 0.12 * Math.min(1.2, ex)) * pm * s2 * drag + dCog * c2;
+      lsR1 = Math.sqrt(Math.max(0, dD * dC));
+    }
+    const tot = lsBsat + lsBeros + lsBcoh + lsR1 + 1e-12;
+    out.push({ t, c2, r1: lsR1 / tot });
+    const g1 = gBase * 0.92 * pm * fAtt * Math.max(0, Math.min(1, (techo - c1) / 260));
+    const o1 = gamma0 + 0.65 * dCog * dc;
+    const cIn = Math.max(280, c0 - 35);
+    c1 += dt * ((cIn - c1) / 6 + g1 - c1 * o1);
+    c2 += dt * ((c1 - c2) / 6 + g2 - c2 * o2);
+    dc += dt * ((dObj - dc) / 2.0);
+  }
+  return out;
+}
+
+function drawLine(svg, seriesList, yMin, yMax, title) {
+  const W = 700, H = svg.viewBox.baseVal.height, pad = 42;
+  let html = `<text x="${W/2}" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#0c2340">${title}</text>`;
+  for (let i = 0; i <= 4; i++) {
+    const y = pad + (H - 2 * pad) * (i / 4);
+    const v = yMax - (yMax - yMin) * (i / 4);
+    html += `<line x1="${pad}" y1="${y}" x2="${W-15}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+    html += `<text x="${pad-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#64748b">${v.toFixed(yMax <= 1 ? 2 : 0)}</text>`;
+  }
+  const x26 = pad + (W - pad - 15) * ((2026 - 2012) / 23);
+  html += `<line x1="${x26}" y1="${pad}" x2="${x26}" y2="${H-pad}" stroke="#64748b" stroke-dasharray="3,3"/>`;
+  seriesList.forEach(s => {
+    const pts = s.pts.map(p => {
+      const x = pad + (W - pad - 15) * ((p.t - 2012) / 23);
+      const y = H - pad - (H - 2 * pad) * ((p.y - yMin) / Math.max(1e-6, yMax - yMin));
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(" ");
+    html += `<polyline fill="none" stroke="${s.color}" stroke-width="2.4" points="${pts}"/>`;
+  });
+  svg.innerHTML = html;
+}
+
+function update() {
+  const d = DATA[+sel.value];
+  const pol = {
+    ph: +document.getElementById("ph").value,
+    au: +document.getElementById("au").value,
+    ex: +document.getElementById("ex").value,
+    ped: +document.getElementById("ped").value
+  };
+  const beta = +document.getElementById("beta").value;
+  document.getElementById("v_ph").textContent = "+" + pol.ph.toFixed(2);
+  document.getElementById("v_au").textContent = "+" + pol.au.toFixed(2);
+  document.getElementById("v_ex").textContent = "+" + pol.ex.toFixed(2);
+  document.getElementById("v_ped").textContent = "+" + pol.ped.toFixed(2);
+  document.getElementById("v_beta").textContent = beta.toFixed(2);
+  document.getElementById("meta").textContent = `Group: ${d.group} | Mode: ${d.l2_mode} | L2 RMSE: ${d.rmse_l2}`;
+
+  const bau = runSim(d, { ph: 0, au: 0, ex: 0, ped: 0 }, beta);
+  const sim = runSim(d, pol, beta);
+  const b35 = bau[bau.length - 1].c2, p35 = sim[sim.length - 1].c2, r1_35 = sim[sim.length - 1].r1;
+  document.getElementById("k_bau").textContent = b35.toFixed(1);
+  document.getElementById("k_pol").textContent = p35.toFixed(1);
+  document.getElementById("k_gain").textContent = (p35 - b35 >= 0 ? "+" : "") + (p35 - b35).toFixed(1);
+  document.getElementById("k_r1").textContent = r1_35.toFixed(3);
+
+  const ys = bau.map(x => x.c2).concat(sim.map(x => x.c2));
+  const ymin = Math.min(...ys) - 10, ymax = Math.max(...ys) + 10;
+  drawLine(document.getElementById("chart_c2"), [
+    { color: "#c0392b", pts: bau.map(x => ({ t: x.t, y: x.c2 })) },
+    { color: "#0f766e", pts: sim.map(x => ({ t: x.t, y: x.c2 })) }
+  ], ymin, ymax, `${d.country}: Simulated PISA Competency Trajectory (2012–2035)`);
+  drawLine(document.getElementById("chart_ltm"), [
+    { color: "#2471a3", pts: bau.map(x => ({ t: x.t, y: x.r1 })) },
+    { color: "#d68910", pts: sim.map(x => ({ t: x.t, y: x.r1 })) }
+  ], 0, 0.65, `LTM v4 Reinforcing Loop R1 Dominance Share (2012–2035)`);
+}
+
+document.querySelectorAll("select, input").forEach(el => el.addEventListener("input", update));
+update();
+</script>
+</body>
+</html>

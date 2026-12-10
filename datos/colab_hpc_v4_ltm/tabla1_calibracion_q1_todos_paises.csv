@@ -1,0 +1,75 @@
+country,group,macro_archetype,oecd,wdi,n_cycles,rmse_full_2p,mape_full_pct,rmse_covid_1p,bic_prefers_full,oos_2025_err_full,oos_2025_err_null,g_base,delta_cog,BAU_2035,P1_P90_2035,P2_P90_2035,P3_P90_2035,Delta_P1,Delta_P2,Delta_P3
+Albania,Unclassified,Other,0,True,5,20.71,3.85,19.91,False,84.99,33.15,35.85,0.0,377.49,384.13,397.47,404.95,6.65,19.99,27.47
+Argentina,D_recent_fall_only,Declining,0,True,4,8.41,1.55,7.39,False,1.52,10.22,36.71,0.0,368.82,377.15,399.52,409.43,8.33,30.7,40.61
+Australia,A_long_decline,Declining,1,True,5,6.41,1.08,4.81,False,3.86,3.72,49.52,0.0,484.82,484.82,490.75,490.75,0.0,5.93,5.93
+Austria,D_recent_fall_only,Declining,1,True,5,5.09,0.85,3.82,False,2.45,5.25,45.53,0.0,471.8,471.8,477.46,477.46,0.0,5.66,5.66
+Belgium,B_decline_since_2018,Declining,1,True,5,1.96,0.33,4.7,True,5.14,12.65,47.87,0.0086,470.59,470.59,477.85,477.85,0.0,7.27,7.27
+Brazil,S_stable,Stable / Rebound / Rising,0,True,5,10.09,2.22,7.18,False,14.78,5.4,34.7,0.0,380.08,380.08,400.31,400.31,0.0,20.23,20.23
+Brunei Darussalam,G_rising,Stable / Rebound / Rising,0,True,3,0.0,0.0,6.42,True,,,60.05,0.0709,385.66,413.49,400.37,429.4,27.83,14.71,43.75
+Bulgaria,A_long_decline,Declining,0,True,5,3.26,0.54,3.98,True,0.28,8.95,33.11,0.0,387.98,387.98,415.12,415.12,0.0,27.14,27.14
+Cambodia,G_rising,Stable / Rebound / Rising,0,True,3,4.18,0.96,1.27,False,,,46.09,0.0,370.1,380.41,410.95,423.36,10.32,40.86,53.27
+Canada,B_decline_since_2018,Declining,1,True,5,4.47,0.66,6.79,True,9.36,17.95,56.76,0.0059,493.39,493.39,507.59,507.59,0.0,14.2,14.2
+Chile,D_recent_fall_only,Declining,1,True,5,6.17,1.05,5.42,False,1.49,8.46,38.97,0.0,418.17,418.17,444.48,444.48,0.0,26.31,26.31
+Chinese Taipei,G_rising,Stable / Rebound / Rising,0,False,5,11.17,1.87,8.37,False,15.64,7.97,61.42,0.0,513.29,513.29,522.23,522.23,0.0,8.94,8.94
+Colombia,D2_gradual_decline,Declining,1,True,5,5.98,1.06,5.04,False,6.05,7.74,39.94,0.0,381.47,390.5,415.79,426.58,9.02,34.32,45.1
+Costa Rica,A_long_decline,Declining,1,True,5,10.02,2.04,5.65,False,20.09,8.51,34.73,0.0,382.85,391.02,401.86,411.05,8.18,19.02,28.21
+Croatia,D_recent_fall_only,Declining,0,True,5,4.36,0.71,3.91,False,0.38,8.3,41.63,0.0,450.68,450.68,467.97,467.97,0.0,17.29,17.29
+Cyprus,C_fall_then_stable,Declining,0,True,5,3.97,0.81,7.72,True,13.99,11.25,35.03,0.0296,367.56,367.56,377.28,377.28,0.0,9.72,9.72
+Czechia,D_recent_fall_only,Declining,1,True,5,6.68,1.04,6.53,False,4.42,11.71,47.41,0.0,476.52,476.52,486.07,486.07,0.0,9.54,9.54
+Denmark,B_decline_since_2018,Declining,1,True,5,5.46,0.82,10.29,True,19.73,27.98,58.27,0.042,458.87,458.87,472.05,472.05,0.0,13.19,13.19
+Dominican Republic,G_rising,Stable / Rebound / Rising,0,True,4,10.37,2.22,8.29,False,9.35,0.12,35.26,0.0,332.68,340.71,361.48,371.0,8.03,28.8,38.32
+Estonia,C_fall_then_stable,Declining,1,True,5,1.7,0.26,3.45,True,1.6,9.11,59.55,0.0,505.77,505.77,518.19,518.19,0.0,12.42,12.42
+Finland,A_long_decline,Declining,1,True,5,2.21,0.33,9.16,True,8.91,23.1,64.25,0.0561,466.04,466.04,476.37,476.37,0.0,10.33,10.33
+France,B_decline_since_2018,Declining,1,True,5,1.77,0.32,7.52,True,6.28,18.7,51.48,0.0323,447.81,447.81,468.32,468.32,0.0,20.51,20.51
+Georgia,G_rising,Stable / Rebound / Rising,0,True,4,15.63,3.32,12.01,False,40.59,32.16,35.81,0.0,367.99,376.03,399.95,409.62,8.04,31.95,41.63
+Germany,A_long_decline,Declining,1,True,5,2.21,0.34,6.7,True,9.09,17.78,50.81,0.0239,459.58,459.58,475.31,475.31,0.0,15.72,15.72
+Greece,A_long_decline,Declining,1,True,5,1.35,0.23,5.34,True,5.82,15.46,38.05,0.0108,406.91,406.91,442.92,442.92,0.0,36.01,36.01
+Guatemala,E_rise_then_fall,Declining,0,True,3,6.77,1.54,13.01,True,,,67.64,0.14,296.63,329.29,327.57,363.73,32.66,30.94,67.1
+Hong Kong (China),A_long_decline,Declining,0,True,5,5.7,0.9,8.47,True,14.22,22.76,61.38,0.0195,490.27,496.31,499.25,505.24,6.04,8.97,14.97
+Hungary,A_long_decline,Declining,1,True,5,7.4,1.14,6.64,False,1.56,10.01,43.63,0.0,456.88,456.88,475.66,475.66,0.0,18.78,18.78
+Iceland,B_decline_since_2018,Declining,1,True,5,4.09,0.74,13.07,True,8.39,24.52,53.89,0.0739,385.88,413.22,393.35,421.38,27.35,7.47,35.5
+Indonesia,C_fall_then_stable,Declining,0,True,5,5.77,1.1,4.73,False,10.15,1.8,35.28,0.0,353.01,360.92,384.48,394.0,7.92,31.47,41.0
+Ireland,D_recent_fall_only,Declining,1,True,5,4.18,0.66,4.43,False,2.61,10.26,51.9,0.0,487.81,487.81,499.64,499.64,0.0,11.83,11.83
+Israel,D_recent_fall_only,Declining,1,True,5,8.1,1.33,10.55,True,19.62,28.01,43.9,0.0223,427.76,427.76,451.88,451.88,0.0,24.13,24.13
+Italy,A2_early_fall_then_stable,Declining,1,True,5,5.95,1.06,3.71,False,7.58,0.46,44.09,0.0,462.63,462.63,475.84,475.84,0.0,13.2,13.2
+Japan,G2_rise_not_sustained,Other,1,True,5,7.68,1.21,5.78,False,4.91,3.06,60.69,0.0,509.74,509.74,524.7,524.7,0.0,14.95,14.95
+Jordan,H_partial_2022_2025_rise,Other,0,True,5,11.48,2.61,9.79,False,34.36,12.63,35.34,0.0,354.62,362.55,386.14,395.69,7.93,31.53,41.07
+Kazakhstan,S_stable,Stable / Rebound / Rising,0,True,4,11.35,2.19,8.72,False,12.11,2.87,35.86,0.0,384.72,384.72,418.8,418.8,0.0,34.07,34.07
+Korea,A2_early_fall_then_stable,Declining,1,True,5,12.92,2.05,10.91,False,6.98,1.71,59.66,0.0,509.2,509.2,521.0,521.0,0.0,11.79,11.79
+Kosovo,C_fall_then_stable,Declining,0,False,4,2.13,0.51,0.9,False,5.62,1.89,30.1,0.0,327.72,334.8,344.19,352.16,7.08,16.48,24.44
+Latvia,A_long_decline,Declining,1,True,5,10.07,1.55,12.07,True,23.57,31.39,49.79,0.0208,454.7,454.7,472.53,472.53,0.0,17.83,17.83
+Lebanon,H_partial_2018_2025_fall,Other,0,True,3,1.88,0.39,1.45,False,,,31.83,0.0,343.1,350.6,360.53,368.96,7.49,17.43,25.85
+Lithuania,D2_gradual_decline,Declining,1,True,5,7.09,1.26,4.74,False,7.64,0.62,45.22,0.0,460.94,460.94,478.65,478.65,0.0,17.71,17.71
+Luxembourg,H_partial_2018_2025_fall,Other,1,True,4,0.07,0.01,5.05,True,1.31,14.26,42.89,0.0088,445.02,445.02,465.98,465.98,0.0,20.96,20.96
+Macao (China),C_fall_then_stable,Declining,0,True,5,6.05,0.79,4.62,False,4.07,6.26,68.87,0.0,517.33,524.22,524.1,530.93,6.89,6.77,13.6
+Malaysia,C_fall_then_stable,Declining,0,True,4,0.94,0.19,6.05,True,3.94,12.8,40.17,0.0061,384.3,394.8,416.25,428.48,10.5,31.96,44.18
+Malta,D_recent_fall_only,Declining,0,True,4,6.57,1.2,8.4,True,16.39,22.46,42.8,0.0313,414.13,414.13,425.93,425.93,0.0,11.8,11.8
+Mexico,C_fall_then_stable,Declining,1,True,5,6.82,1.45,3.9,False,8.75,3.89,37.76,0.0,384.18,389.02,424.98,430.94,4.84,40.8,46.76
+Moldova,C_fall_then_stable,Declining,0,True,4,2.34,0.48,1.84,False,6.65,2.76,36.83,0.0,383.65,392.0,416.0,426.02,8.35,32.35,42.36
+Montenegro,F_rebound,Stable / Rebound / Rising,0,True,5,9.06,1.8,4.44,False,24.79,12.7,36.9,0.0,388.9,397.61,409.2,418.99,8.71,20.3,30.09
+Morocco,B_decline_since_2018,Declining,0,True,3,0.0,0.0,3.79,True,,,39.7,0.0362,307.53,322.31,343.63,360.75,14.78,36.1,53.22
+Netherlands,A_long_decline,Declining,1,True,5,1.54,0.27,7.91,True,5.57,19.45,56.73,0.0635,453.14,453.14,460.29,460.29,0.0,7.15,7.15
+New Zealand,D2_gradual_decline,Declining,1,True,5,2.51,0.43,1.04,False,4.89,2.79,51.57,0.0,484.58,484.58,497.83,497.83,0.0,13.25,13.25
+North Macedonia,C_fall_then_stable,Declining,0,True,4,2.45,0.53,10.9,True,10.25,21.11,52.38,0.0567,328.23,349.27,374.38,398.86,21.04,46.15,70.63
+Norway,B_decline_since_2018,Declining,1,True,5,2.14,0.34,12.69,True,7.64,30.09,64.46,0.0819,433.49,433.49,454.34,454.34,0.0,20.85,20.85
+Paraguay,E_rise_then_fall,Declining,0,True,3,2.46,0.56,9.82,True,,,75.39,0.14,295.53,328.46,355.45,395.06,32.94,59.92,99.53
+Peru,E_rise_then_fall,Declining,0,True,5,6.81,1.3,6.39,False,0.87,13.94,42.07,0.0,380.69,390.13,418.22,429.58,9.44,37.53,48.89
+Philippines,G_rising,Stable / Rebound / Rising,0,True,3,2.2,0.49,0.14,False,,,41.37,0.0,374.61,374.61,413.59,413.59,0.0,38.98,38.98
+Poland,C_fall_then_stable,Declining,1,True,5,5.17,0.84,6.15,True,4.27,12.17,50.52,0.0,483.99,483.99,498.27,498.27,0.0,14.28,14.28
+Portugal,B_decline_since_2018,Declining,1,True,5,1.37,0.24,8.15,True,3.88,19.22,55.36,0.0365,450.67,450.67,472.37,472.37,0.0,21.7,21.7
+Qatar,G_rising,Stable / Rebound / Rising,0,True,5,10.6,2.16,5.4,False,12.76,1.53,43.41,0.0095,394.38,406.95,405.44,418.61,12.56,11.05,24.22
+Romania,S_stable,Stable / Rebound / Rising,0,True,5,6.34,1.19,4.39,False,6.27,3.11,35.46,0.0,397.63,397.63,429.92,429.92,0.0,32.29,32.29
+Saudi Arabia,S_stable,Stable / Rebound / Rising,0,True,3,0.28,0.06,1.59,True,,,39.41,0.0,397.78,397.78,420.69,420.69,0.0,22.9,22.9
+Serbia,D_recent_fall_only,Declining,0,True,4,7.72,1.44,8.96,False,10.09,21.54,38.65,0.0,406.4,415.23,438.33,447.14,8.83,31.92,40.74
+Singapore,D_recent_fall_only,Declining,0,True,5,6.35,0.94,4.19,False,4.65,4.1,79.35,0.0,541.28,544.94,547.59,551.21,3.67,6.32,9.93
+Slovak Republic,C_fall_then_stable,Declining,1,True,5,6.48,1.02,3.68,False,12.54,4.53,41.34,0.0,447.63,447.63,464.26,464.26,0.0,16.63,16.63
+Slovenia,E_rise_then_fall,Declining,1,True,5,5.63,0.82,13.08,True,20.73,34.32,67.07,0.0791,449.49,449.49,460.98,460.98,0.0,11.49,11.49
+Spain,H_partial_2022_2025_fall,Other,1,True,4,2.68,0.47,7.73,True,10.69,19.7,53.05,0.0348,444.95,444.95,469.44,469.44,0.0,24.49,24.49
+Sweden,E_rise_then_fall,Declining,1,True,5,3.49,0.62,9.68,True,13.33,24.88,59.41,0.0453,457.19,457.19,468.65,468.65,0.0,11.46,11.46
+Switzerland,A_long_decline,Declining,1,True,5,3.4,0.58,2.53,False,2.56,5.79,49.18,0.0,477.42,477.42,498.59,498.59,0.0,21.17,21.17
+Thailand,F_rebound,Stable / Rebound / Rising,0,True,5,12.87,2.47,8.6,False,31.25,20.93,31.99,0.0,375.19,382.72,392.7,401.17,7.53,17.52,25.98
+Türkiye,G2_rise_not_sustained,Other,1,True,5,23.11,3.8,19.79,False,35.41,25.49,44.02,0.0,445.03,445.03,474.43,474.43,0.0,29.4,29.4
+United Arab Emirates,G_rising,Stable / Rebound / Rising,0,True,5,13.58,2.46,10.0,False,33.69,24.77,38.05,0.0,420.47,420.47,442.2,442.2,0.0,21.74,21.74
+United Kingdom,C_fall_then_stable,Declining,1,True,5,3.63,0.54,1.43,False,6.97,0.28,50.54,0.0,486.52,486.52,492.66,492.66,0.0,6.14,6.14
+United States,D2_gradual_decline,Declining,1,True,5,8.75,1.39,7.21,False,2.66,6.44,50.75,0.0,480.5,480.5,492.89,492.89,0.0,12.39,12.39
+Uruguay,S_stable,Stable / Rebound / Rising,0,True,5,6.98,1.14,4.47,False,9.81,4.09,42.0,0.0052,394.77,405.49,429.08,441.54,10.72,34.31,46.77
