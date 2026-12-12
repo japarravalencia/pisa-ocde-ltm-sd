@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xmile version="1.0" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
+  <header>
+    <smile version="1.0" namespace="std, isee"/>
+    <name>PISA OCDE Multi-Country Co-Flow and WDI Matter Conservation (Colombia Reference)</name>
+    <uuid>e19553a6-c900-4d00-9000-202612080001</uuid>
+    <vendor>METIS Lab v3.5 / Antigravity</vendor>
+    <product version="3.5" lang="en">Stella Architect Compatible XMILE</product>
+  </header>
+  <sim_specs method="RK4" time_units="Years">
+    <start>2000</start>
+    <stop>2025</stop>
+    <dt>0.25</dt>
+  </sim_specs>
+  <model>
+    <variables>
+      <stock name="Stock_Primaria">
+        <eqn>4104222.3</eqn>
+        <inflow>Cohorte_Ingreso</inflow>
+        <outflow>Promocion_Secundaria</outflow>
+        <outflow>Desercion_Primaria</outflow>
+        <units>Students</units>
+      </stock>
+      <stock name="Stock_Secundaria">
+        <eqn>3568889.0</eqn>
+        <inflow>Promocion_Secundaria</inflow>
+        <outflow>Transito_Terciaria</outflow>
+        <outflow>Egreso_Mercado_Laboral</outflow>
+        <units>Students</units>
+      </stock>
+      <stock name="Stock_Terciaria">
+        <eqn>1249111.1</eqn>
+        <inflow>Transito_Terciaria</inflow>
+        <outflow>Graduacion_Salida</outflow>
+        <units>Students</units>
+      </stock>
+      <stock name="Capital_Cognitivo_Secundaria">
+        <eqn>1360139286.8</eqn>
+        <inflow>Flujo_Cognitivo_Entrada</inflow>
+        <inflow>Ganancia_Pedagogica_Total</inflow>
+        <outflow>Flujo_Cognitivo_Salida</outflow>
+        <outflow>Erosion_Cognitiva_Total</outflow>
+        <units>Student*PISA_Points</units>
+      </stock>
+      <flow name="Cohorte_Ingreso">
+        <eqn>inflow_scale * (Stock_Primaria / tau_p)</eqn>
+        <units>Students/Year</units>
+      </flow>
+      <flow name="Promocion_Secundaria">
+        <eqn>(Stock_Primaria / tau_p) * r_ps</eqn>
+        <units>Students/Year</units>
+      </flow>
+      <flow name="Desercion_Primaria">
+        <eqn>(Stock_Primaria / tau_p) * (1 - r_ps)</eqn>
+        <units>Students/Year</units>
+      </flow>
+      <flow name="Transito_Terciaria">
+        <eqn>(Stock_Secundaria / tau_s) * r_st</eqn>
+        <units>Students/Year</units>
+      </flow>
+      <flow name="Egreso_Mercado_Laboral">
+        <eqn>(Stock_Secundaria / tau_s) * (1 - r_st)</eqn>
+        <units>Students/Year</units>
+      </flow>
+      <flow name="Graduacion_Salida">
+        <eqn>Stock_Terciaria / tau_t</eqn>
+        <units>Students/Year</units>
+      </flow>
+      <flow name="Flujo_Cognitivo_Entrada">
+        <eqn>Promocion_Secundaria * q_in</eqn>
+        <units>Student*PISA_Points/Year</units>
+      </flow>
+      <flow name="Flujo_Cognitivo_Salida">
+        <eqn>(Transito_Terciaria + Egreso_Mercado_Laboral) * Puntaje_Medio_PISA</eqn>
+        <units>Student*PISA_Points/Year</units>
+      </flow>
+      <flow name="Ganancia_Pedagogica_Total">
+        <eqn>Stock_Secundaria * g_ped * exp_factor * MAX(0, 1 - Puntaje_Medio_PISA / q_cap)</eqn>
+        <units>Student*PISA_Points/Year</units>
+      </flow>
+      <flow name="Erosion_Cognitiva_Total">
+        <eqn>Stock_Secundaria * (k_covid * (closure_weeks_eq / 40) * EXP(-0.5 * ((TIME - 2020.75) / 0.65)^2) * (Puntaje_Medio_PISA / 450) + IF TIME &gt;= 2015 THEN drift_post2015 ELSE 0)</eqn>
+        <units>Student*PISA_Points/Year</units>
+      </flow>
+      <aux name="Puntaje_Medio_PISA">
+        <eqn>Capital_Cognitivo_Secundaria / MAX(1, Stock_Secundaria)</eqn>
+        <units>PISA_Points</units>
+      </aux>
+      <aux name="r_ps"><eqn>0.7397</eqn></aux>
+      <aux name="r_st"><eqn>0.3631</eqn></aux>
+      <aux name="tau_p"><eqn>4.5</eqn></aux>
+      <aux name="tau_s"><eqn>4.989</eqn></aux>
+      <aux name="tau_t"><eqn>6.5</eqn></aux>
+      <aux name="inflow_scale"><eqn>1.25</eqn></aux>
+      <aux name="q_in"><eqn>366.16</eqn></aux>
+      <aux name="g_ped"><eqn>45.0</eqn></aux>
+      <aux name="k_covid"><eqn>3.861</eqn></aux>
+      <aux name="drift_post2015"><eqn>-0.5</eqn></aux>
+      <aux name="q_cap"><eqn>660.0</eqn></aux>
+      <aux name="closure_weeks_eq"><eqn>50.07</eqn></aux>
+      <aux name="exp_factor"><eqn>0.4</eqn></aux>
+    </variables>
+  </model>
+</xmile>
