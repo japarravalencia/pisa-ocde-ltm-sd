@@ -1,16 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this software or dataset, please cite it as below."
-title: "Cross-National PISA Learning Trajectories and Educational Policy Regimes: Material-Conserving System Dynamics and LTM v4 Package"
+message: "If you use this replication package or interactive simulator, please cite it as below."
+title: "Material-Conserving Multi-Country System Dynamics: Loops That Matter and Blind Validation of Global Learning Trajectories"
+type: software
 authors:
-  - family-names: "Parra Valencia"
-    given-names: "Jorge Andrick"
-    orcid: "https://orcid.org/0000-0002-2060-6419"
-    email: "japarra@unab.edu.co"
-date-released: "2026-12-09"
-license: "MIT"
-keywords:
-  - System Dynamics
-  - Loops That Matter
-  - PISA
-  - Educational Policy
-  - Cognitive Erosion
+  - name: "Jorge Andrick Parra Valencia"
+    affiliation: "Faculty of Engineering, Universidad Autónoma de Bucaramanga (UNAB), Bucaramanga, Colombia"
+version: "1.1.0"
+date-released: "2026-12-12"
